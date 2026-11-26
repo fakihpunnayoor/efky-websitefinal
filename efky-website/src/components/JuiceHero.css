@@ -1,0 +1,326 @@
+.juice-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+/* Top bar: logo, category nav, cart/register — matches reference UI */
+.juice-hero-topbar {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  right: 48px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.juice-hero-logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.juice-hero-logo img {
+  height: 46px;
+  width: auto;
+  max-width: none;
+}
+
+.juice-hero-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.juice-hero-navlink {
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 1rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.juice-hero-navlink:hover {
+  color: #fff;
+}
+
+.juice-hero-navlink.is-active {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.juice-hero-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.juice-hero-divider {
+  opacity: 0.6;
+}
+
+/* Floating fruit-piece corners, matching the reference UI */
+.juice-hero-tiny-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.juice-hero-tiny {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+/* Giant background flavor name */
+.juice-hero-bigtext {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.juice-hero-bigtext span {
+  display: block;
+  font-weight: 800;
+  font-size: clamp(6rem, 16vw, 13rem);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+/* Add to Cart / Shop Now: sit just under the giant flavor name, one button
+   on each side of the can. --accent is the current flavor colour. */
+.juice-hero-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* heading is vertically centred; its box is half a font-size tall each way */
+  top: calc(50% + clamp(3rem, 8vw, 6.5rem) + 32px);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.juice-hero-cta-row {
+  display: flex;
+  justify-content: center;
+  /* clears the can (its width scales with the hero height) */
+  gap: calc(max(100vh, 640px) * 0.31 + 64px);
+}
+
+.juice-hero-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 196px;
+  padding: 15px 0;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.7s ease, border-color 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.juice-hero-btn svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.juice-hero-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.juice-hero-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Add to Cart: frosted glass tinted with a deep shade of the flavor colour,
+   so white text stays readable even over pale fruit slices */
+.juice-hero-btn--ghost {
+  color: #fff;
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) 55%, #000) 72%, transparent);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.juice-hero-btn--ghost:hover {
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) 55%, #000) 88%, transparent);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+}
+
+.juice-hero-btn--ghost:hover svg {
+  transform: translateX(-2px) rotate(-8deg);
+}
+
+/* Shop Now: solid white pill, label tinted from the flavor colour */
+.juice-hero-btn--solid {
+  color: color-mix(in srgb, var(--accent) 40%, #1c1c1c);
+  background: #fff;
+  border: 1.5px solid #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.juice-hero-btn--solid:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+}
+
+.juice-hero-btn--solid:hover svg {
+  transform: translateX(4px);
+}
+
+/* Product can: pinches to an edge-on sliver, swaps flavor, unfolds back
+   out — reads as the can spinning around itself to reveal the next one. */
+.juice-hero-can-stage {
+  position: absolute;
+  inset: 0;
+  top: 10%;
+  bottom: 12%;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  perspective: 1200px;
+}
+
+.juice-hero-can {
+  height: 82%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.3));
+}
+
+/* Shop Now button */
+.juice-hero-content {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 56px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(420px, calc(100vw - 64px));
+}
+
+.juice-hero-order {
+  height: 60px;
+}
+
+.juice-hero-order-btn {
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.juice-hero-order-btn:hover {
+  background: #fff;
+  color: var(--text-dark);
+  transform: translateY(-3px);
+}
+
+/* Slide dots */
+.juice-hero-dots {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 20px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.juice-hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+
+.juice-hero-dot.is-active {
+  width: 26px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+@media (max-width: 860px), (max-height: 560px) {
+  .juice-hero-topbar {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .juice-hero-topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .juice-hero-nav {
+    display: none;
+  }
+
+  .juice-hero-can {
+    height: 56%;
+  }
+
+  /* not enough width to flank the can: move the pair under it */
+  .juice-hero-cta {
+    top: auto;
+    bottom: 164px;
+  }
+
+  .juice-hero-cta-row {
+    gap: 12px;
+  }
+
+  .juice-hero-btn {
+    width: 150px;
+    padding: 13px 0;
+    font-size: 0.74rem;
+    gap: 8px;
+  }
+
+  .juice-hero-content {
+    bottom: 88px;
+  }
+}
